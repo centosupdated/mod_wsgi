@@ -21,7 +21,7 @@
 
 Name:           mod_wsgi
 Version:        4.7.1
-Release:        8%{?dist}
+Release:        9%{?dist}
 Summary:        A WSGI interface for Python web applications in Apache
 License:        ASL 2.0
 URL:            https://modwsgi.readthedocs.io/
@@ -37,8 +37,7 @@ BuildRequires:  httpd-devel
 BuildRequires:  gcc
 
 # Suppress auto-provides for module DSO
-%{?filter_provides_in: %filter_provides_in %{_httpd_moddir}/.*\.so$}
-%{?filter_setup}
+%global __provides_exclude_from %{_httpd_moddir}/.*\\.so$
 
 %global _description\
 The mod_wsgi adapter is an Apache module that provides a WSGI compliant\
@@ -165,6 +164,13 @@ ln -s %{_bindir}/mod_wsgi-express-2 $RPM_BUILD_ROOT%{_bindir}/mod_wsgi-express
 %endif
 
 %changelog
+* Tue Feb 08 2022 Tomas Orsava <torsava@redhat.com> - 4.7.1-9
+- Add automatically generated Obsoletes tag with the python39- prefix
+  for smoother upgrade from RHEL8
+- Use the modern way of filtering Provides not to interfere with modern Python
+  RPM generators
+- Related: rhbz#1990421
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 4.7.1-8
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
