@@ -18,7 +18,7 @@
 
 Name:           mod_wsgi
 Version:        4.6.4
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        A WSGI interface for Python web applications in Apache
 Group:          System Environment/Libraries
 License:        ASL 2.0
@@ -28,6 +28,7 @@ Source1:        wsgi.conf
 Source2:        wsgi-python3.conf
 Patch1:         mod_wsgi-4.5.20-exports.patch
 Patch2:         mod_wsgi-4.6.4-warnings.patch
+Patch3:         mod_wsgi-4.9.1-request-limit.patch
 BuildRequires:  httpd-devel
 BuildRequires:  python3-sphinx
 BuildRequires:  gcc
@@ -77,6 +78,7 @@ BuildRequires:  python3-devel
 %setup -qn %{name}-%{version}
 %patch1 -p1 -b .exports
 %patch2 -p1 -b .warnings
+%patch3 -p1 -b .request-limit
 
 %if "%{py3dir}" != "."
 cp -a . %{py3dir}
@@ -157,6 +159,9 @@ ln -s %{_bindir}/mod_wsgi-express-2 $RPM_BUILD_ROOT%{_bindir}/mod_wsgi-express
 %endif
 
 %changelog
+* Tue Sep 06 2022 Luboš Uhliarik <luhliari@redhat.com> - 4.6.4-5
+- Resolves: #2122695 - Core dumped upon file upload >= 1GB
+
 * Wed Dec 04 2019 Lubos Uhliarik <luhliari@redhat.com> - 4.6.4-4
 - Resolves: #1779705 - python3-mod_wsgi: Remove the Provides and Obsoletes for
   the name `mod_wsgi`
